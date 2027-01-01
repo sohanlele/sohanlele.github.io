@@ -91,7 +91,7 @@ export function Workshop({ focus }: { focus: string | null }) {
       pins.forEach((pin, id) => {
         if (!shop.things.has(id)) pin.style.display = 'none'
       })
-      const pinAt = new Map<string, { x: number; y: number }>()
+      const pinAt = new Map<string, { x: number; y: number }[]>()
       const bounds = new THREE.Box3()
       let drag: { x: number; y: number; from: number; moved: boolean } | null = null
       // The whole room in camera units, and the part of it on screen. `aim` is where `view` is heading.
@@ -182,12 +182,17 @@ export function Workshop({ focus }: { focus: string | null }) {
           g.scale.setScalar(s)
           const pin = pins.get(slug)
           if (!pin) return
-          bounds.setFromObject(g).getCenter(point).setY(bounds.max.y + 0.16).project(camera)
+          bounds.setFromObject(g).getCenter(point).project(camera)
+          const middle = { x: ((point.x + 1) / 2) * width, y: ((1 - point.y) / 2) * height }
+          bounds.getCenter(point).setY(bounds.max.y + 0.16).project(camera)
           pin.style.visibility = Math.abs(point.x) > 1 || Math.abs(point.y) > 1 ? 'hidden' : ''
           const half = pin.offsetWidth / 2 + 6
-          const x = Math.max(half, Math.min(width - half, ((point.x + 1) / 2) * width))
+          const x = ((point.x + 1) / 2) * width
+          // The dot stays on the object. Only a long name moves over, to fit the screen.
+          const shift = Math.max(half, Math.min(width - half, x)) - x
           const y = ((1 - point.y) / 2) * height
-          pinAt.set(slug, { x, y })
+          pinAt.set(slug, [{ x, y }, middle])
+          ;(pin.firstElementChild as HTMLElement).style.transform = `translateX(${shift}px)`
           pin.dataset.on = String(slug === lit)
           pin.style.transform = `translate(${x}px, ${y}px) translate(-50%, -100%)`
         })
@@ -206,11 +211,11 @@ export function Workshop({ focus }: { focus: string | null }) {
         const hit = ray.intersectObjects(shop.scene.children, true)[0]
         const slug = hit?.object.userData.slug as string | undefined
         if (slug || e.pointerType === 'mouse') return slug ?? null
-        // Fingers are bigger than the objects: take the closest label instead
+        // Fingers are bigger than the objects: take the closest dot or middle of an object instead
         let best: string | null = null
         let closest = NEAR
         pinAt.forEach((p, id) => {
-          const d = Math.hypot(p.x - (e.clientX - r.left), p.y - (e.clientY - r.top))
+          const d = Math.min(...p.map((q) => Math.hypot(q.x - (e.clientX - r.left), q.y - (e.clientY - r.top))))
           if (d < closest) [best, closest] = [id, d]
         })
         return best

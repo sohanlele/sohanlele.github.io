@@ -5,7 +5,7 @@ import { Navbar } from '@/components/navbar'
 
 export const metadata: Metadata = {
   title: 'Sohan Lele | Product Design Engineer, Robotics & Hardware',
-  description: 'Product design engineer in robotics and hardware, with hands-on perception and sensor-fusion work. Co-Founder at IRIX.',
+  description: 'Engineer who works on product. Robots, hardware, and the software that runs them, with hands-on perception and sensor-fusion work.',
   authors: [{ name: 'Sohan Lele' }],
   creator: 'Sohan Lele',
   openGraph: {
@@ -40,7 +40,7 @@ export default function RootLayout({
           <Navbar />
           <main id="main" className="flex-1">{children}</main>
           <footer className="border-t border-line">
-            <div className="max-w-5xl mx-auto px-5 sm:px-8 py-10 flex flex-col sm:flex-row gap-4 sm:items-center sm:justify-between text-[14px] text-muted">
+            <div className="max-w-6xl mx-auto px-5 sm:px-8 py-10 flex flex-col sm:flex-row gap-4 sm:items-center sm:justify-between text-[14px] text-muted">
               <span>Sohan Lele</span>
               <div className="flex gap-6">
                 <a href="mailto:sohanlele@gmail.com" className="transition-colors duration-200 hover:text-ink">Email</a>

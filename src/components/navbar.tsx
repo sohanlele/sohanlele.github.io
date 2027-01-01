@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { basePath } from '@/lib/utils'
+import { resumeHref } from '@/lib/utils'
 
 const linkClass = 'transition-colors duration-200 hover:text-ink'
 
@@ -13,7 +13,7 @@ export function Navbar() {
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 border-b border-line bg-canvas/80 backdrop-blur-md">
-      <div className="max-w-5xl mx-auto px-5 sm:px-8 h-14 flex items-center justify-between">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8 h-14 flex items-center justify-between">
         <Link href="/" className="font-serif text-[22px] leading-none text-ink">
           Sohan Lele
         </Link>
@@ -25,7 +25,7 @@ export function Navbar() {
           </li>
           <li>
             <a
-              href={basePath + '/files/sohan_lele_resume.pdf?v=4'}
+              href={resumeHref}
               target="_blank"
               rel="noopener noreferrer"
               className={linkClass}

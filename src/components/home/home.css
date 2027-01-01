@@ -1,0 +1,263 @@
+/* Uses the site's own look: cream canvas, Instrument Serif, Geist, hairlines, deep green. */
+.shop {
+  --ink: #1c1a17;
+  --body: #3a3733;
+  --muted: #6f6a62;
+  --line: rgb(28 26 23 / 0.12);
+  --green: #1f5c3a;
+  --serif: 'Instrument Serif', Georgia, serif;
+  --edge: max(32px, calc((100% - 1152px) / 2 + 32px));
+  color: var(--body);
+  font-family: Geist, system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+}
+.shop h1,
+.shop-title,
+.card-name {
+  font-family: var(--serif);
+  font-weight: 400;
+  color: var(--ink);
+}
+
+.shop-hero {
+  position: relative;
+  height: clamp(560px, 100dvh, 800px);
+  padding-top: 56px;
+  overflow: hidden;
+}
+.shop-scene {
+  position: absolute;
+  inset: 56px var(--edge) 0 calc(var(--edge) + 364px);
+}
+.shop-intro {
+  position: relative;
+  pointer-events: none;
+  width: 340px;
+  margin-left: var(--edge);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.shop-intro > * {
+  pointer-events: auto;
+}
+.shop h1 {
+  margin-bottom: 14px;
+  font-size: 54px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.shop-intro p {
+  font-size: 16px;
+  text-wrap: pretty;
+}
+.shop-intro p + p {
+  margin-top: 12px;
+}
+
+.bench {
+  margin-top: 30px;
+}
+.bench h2 {
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+  color: var(--muted);
+}
+.bench li {
+  border-bottom: 1px solid var(--line);
+}
+.bench li > * {
+  display: block;
+  padding: 9px 0;
+}
+.bench b {
+  font-weight: 500;
+  color: var(--ink);
+  text-decoration: underline transparent 1px;
+  text-underline-offset: 4px;
+  transition: text-decoration-color 150ms;
+}
+.bench a:hover b,
+.bench a:focus-visible b {
+  text-decoration-color: var(--green);
+}
+.bench span {
+  display: block;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.workshop {
+  cursor: grab;
+}
+.workshop canvas {
+  opacity: 0;
+  transition: opacity 700ms ease-out;
+  touch-action: pan-y;
+}
+.workshop[data-ready='true'] canvas {
+  opacity: 1;
+}
+.pin {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 500ms 400ms;
+}
+.workshop[data-ready='true'] .pin {
+  opacity: 1;
+}
+.pin[data-on='true'] {
+  z-index: 2;
+}
+.pin-name {
+  padding: 1px 9px 2px;
+  border-radius: 3px;
+  background: var(--ink);
+  color: #f3efe7;
+  font-family: var(--serif);
+  font-size: 18px;
+  line-height: 1.35;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 120ms;
+}
+.pin[data-on='true'] .pin-name {
+  opacity: 1;
+}
+.pin[data-current='true'] .pin-name {
+  background: var(--green);
+}
+.pin-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #f8f4ea;
+  box-shadow: 0 0 0 1.5px var(--ink);
+  opacity: 0;
+  transition: opacity 200ms;
+}
+/* The other objects show their markers once someone reaches for the room. */
+.workshop:hover .pin-dot,
+.pin[data-on='true'] .pin-dot {
+  opacity: 1;
+}
+.pin[data-current='true'] .pin-dot {
+  opacity: 1;
+  box-shadow: 0 0 0 1.5px var(--green);
+}
+.workshop-bar {
+  position: absolute;
+  right: 0;
+  bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.workshop-bar span {
+  pointer-events: none;
+}
+.workshop-pause {
+  padding: 8px 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.workshop-pause:hover {
+  color: var(--ink);
+}
+
+.shop-work {
+  margin: 0 var(--edge);
+  border-top: 1px solid var(--line);
+}
+.shop-work {
+  padding: 40px 0 88px;
+  scroll-margin-top: 56px;
+}
+.shop-title {
+  margin-bottom: 28px;
+  font-size: 44px;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+.card {
+  display: block;
+}
+.card-name {
+  display: block;
+  margin-top: 16px;
+  font-size: 27px;
+  line-height: 1.15;
+  text-decoration: underline transparent 1px;
+  text-underline-offset: 6px;
+  transition: text-decoration-color 200ms;
+}
+.card:hover .card-name {
+  text-decoration-color: var(--ink);
+}
+.card-line {
+  display: block;
+  max-width: 56ch;
+  margin-top: 6px;
+  font-size: 15px;
+  text-wrap: pretty;
+}
+.card-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px 40px;
+}
+.card[data-wide='true'] {
+  grid-column: 1 / -1;
+}
+@media (max-width: 860px) {
+  .shop {
+    --edge: 20px;
+  }
+  .shop-hero {
+    height: auto;
+    display: flex;
+    flex-direction: column-reverse;
+  }
+  .shop-scene {
+    position: relative;
+    inset: auto;
+    height: 96vw;
+    margin-bottom: 28px;
+  }
+  .shop-intro {
+    width: auto;
+    height: auto;
+    margin: 0 20px;
+    padding-top: 36px;
+  }
+  .pin-name {
+    padding: 0 7px 1px;
+    font-size: 15px;
+  }
+  .workshop-bar {
+    right: 20px;
+    bottom: -14px;
+  }
+  .card-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .workshop-pause {
+    display: none;
+  }
+}

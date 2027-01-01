@@ -1,3 +1,5 @@
+import type { DiagramId } from '@/components/diagrams'
+
 export type Project = {
   slug: string
   title: string
@@ -17,6 +19,8 @@ export type Project = {
   gallery?: string[]
   /** Images to show between sections. `after` = section key: problem, insight, solution, whatIBuilt, decisions, systemModes, results, iteration, outcome, learnings, status, nextSteps */
   inlineImages?: { after: string; src: string; alt?: string }[]
+  /** Diagrams from src/components/diagrams.tsx to show between sections. */
+  inlineDiagrams?: { after: string; id: DiagramId }[]
   /** YouTube videos to show between sections. Use video ID only (e.g. YdCnRnITyKg from youtu.be/YdCnRnITyKg). */
   inlineVideos?: { after: string; youtubeId: string }[]
   /** Local video files (e.g. /files/demo.mp4) to embed between sections. */
@@ -27,6 +31,8 @@ export type Project = {
   problem?: string
   insight?: string
   solution?: string
+  /** Why it is shaped around the person using it. */
+  personal?: string
   whatIBuilt?: string[]
   decisions?: string[]
   systemModes?: { name: string; items: string[] }[]
@@ -48,8 +54,8 @@ export const projects: Project[] = [
     heroImage: '/images/irix-coach/hero.jpg',
     oneLiner:
       'An iOS app that uses your own wearable data to optimize your health. Each morning it turns last night into one word and three decisions, in under 30 seconds. No score, no streaks, no feed. In TestFlight beta.',
-    role: 'Co-Founder',
-    context: 'Jul 2026 – Present · iOS app in TestFlight beta · Built with my co-founder',
+    role: 'Product and app engineering',
+    context: 'Jul 2026 – Present · iOS app in TestFlight beta · Team of two',
     tags: ['Product Design', 'iOS', 'SwiftUI', 'HealthKit', 'Wearable Data', 'On-Device Computation', 'UX'],
     problem:
       'People who train and wear an Apple Watch, WHOOP, Oura, or Garmin get a lot of data and little direction. Wearables report numbers like HRV, sleep stages, and a 0 to 100 readiness score, then leave the decision to the user. People either ignore the data or obsess over the score. There is no real difference between a 67 and a 71 if neither one tells you what to do differently today.',
@@ -58,7 +64,7 @@ export const projects: Project[] = [
     solution:
       'IRIX uses each person\'s own data to tell them how to run their day for better health. It reads last night from Apple Health, which Apple Watch, WHOOP, Oura, and Garmin all write to. The daily touchpoint is a short morning check-in. A notification carries one state word. Opening it takes about 30 seconds: four quick questions about yesterday, a verdict screen with the night as a ribbon of sleep stages and one word (PUSH, STEADY, EASE, or RESTORE) with a sentence explaining why, then three decision cards to accept, adjust, or decline. The plan collapses into a day view, and the app goes quiet until one of the committed times, such as "Last coffee in 15 minutes."',
     whatIBuilt: [
-      'Own product and the technical roadmap, and build the app with my co-founder',
+      'The product design and technical roadmap, and the iOS app, in a team of two',
       'The morning loop: notification, yesterday check-in, verdict, three decisions, day view. It resumes where you left off if the app is closed and expires at noon',
       'A menu of nine daily decisions the user picks three from: training effort, bedtime, last caffeine, wind down, last meal, nap, fuel, water, and caffeine amount',
       'An on-device engine that computes each morning\'s plan from the user\'s own baselines. The cloud is a one-way mirror and the morning loop never depends on it',
@@ -118,7 +124,7 @@ export const projects: Project[] = [
       'A workout-time step looped back to "Will you train?" after accepting a time, and once suggested a time that had already passed. Both were fixed',
     ],
     outcome:
-      'IRIX today is this app: a coach that turns wearable data into the daily decisions that improve your health. It is being tested on its own before the gym layer is built. The business model is still B2B: the app is meant to pair with a member\'s own gym, so classes and recovery sessions can be booked from the day\'s plan. That layer is not built yet.',
+      'IRIX today is this app: a coach that turns wearable data into the daily decisions that improve your health. It is being tested on its own before the gym layer is built. The app is meant to pair with a member\'s own gym, so classes and recovery sessions can be booked from the day\'s plan. That layer is not built yet.',
     learnings: [
       'Constraints are the product. The 30-second ceiling and the no-score rule decide more design questions than any feature list',
       'Wording is an engineering problem. Keeping measured, reported, and inferred claims distinct had to be enforced in code and tests, not left to copy review',
@@ -138,6 +144,96 @@ export const projects: Project[] = [
     links: [{ label: 'Website', href: 'https://tryirix.com' }],
   },
   {
+    slug: 'ai-setup',
+    title: 'My AI Setup | A Harness Built Around How I Work',
+    year: '2026',
+    oneLiner:
+      'I use two AI tools, Claude and Codex, for engineering, product work and my own life admin. The harness gives them one memory, my rules, and limits on what they can do without me.',
+    role: 'Designer and only user',
+    context: 'Dec 2026 – Present · Personal tool, runs on my Mac',
+    tags: ['AI Agents', 'Claude Code', 'Codex', 'Workflow Design', 'Python'],
+    problem:
+      'My work moves between engineering and product, across several projects at once. I do most of it with AI, switching between two tools through the day. Every session started blank. It didn’t know what I decided yesterday, what the other tool changed an hour ago, or which mistake I’d already corrected twice. I was the memory, and anything I forgot to explain came back as a mistake.',
+    insight:
+      'A better prompt wouldn’t fix that. The tools needed to know my projects, how I like to work, and where to stop and ask. That had to live outside any one chat, so both tools could use it.',
+    solution:
+      'The harness is a layer between me and the two tools. It has my rules, skills for work I repeat, guards that stop risky commands, and a memory I call the brain.\n\nEach project has its own brain, a small folder of plain text notes. My personal brain sits in the middle. It holds everything that isn’t a project, like graduation paperwork and photo backups, and it can see what’s happening in all the others. When I send a message, a script adds the right notes before the AI reads it. When the AI finishes, the script files what I asked and what came out of it.',
+    personal:
+      'I always start in the same place and just type. If I ask what to work on today, the personal brain answers from every project at once. If I ask about one project, the session switches to that project’s brain.\n\nThe rest is shaped around me too. I only keep a rule if the AI gets it wrong without it, so what is left says a lot about how I work.',
+    whatIBuilt: [
+      'A personal brain, a brain for every project, and the script that keeps them up to date for both tools',
+      'One set of rules both tools load: who I am, how I like answers, and what always needs my yes',
+      'Skills for work I repeat, such as writing in my voice, checking that something really works, and starting a new project. The design skills come from an open-source kit',
+      'Guards that stop commands that can’t be undone, such as deleting folders or overwriting shared work',
+      'A weekly job that sorts my Downloads folder every Sunday',
+      'A live test that asks both tools the same questions, to run after I change the setup',
+      'I designed how it works and made the calls. Claude and Codex wrote most of the code, using the setup to improve itself',
+    ],
+    decisions: [
+      'Personal things get their own brain. Paperwork and deadlines should not show up while I am building something, and a session about them should not need to know any code.',
+      'One brain per project. A single shared memory would mix unrelated projects with my personal notes.',
+      'Work is filed by the files a session touched. I start every session from the same place, so the starting folder says nothing about the project.',
+      'Show only what changed. A session gets the full brief once, then only updates from other sessions. Unrelated notes use up attention and cause mistakes.',
+      'The brief is background. Each AI is told to check it against the actual files, because notes go out of date.',
+      'A broken brain never stops work. If the script fails, the session carries on without it.',
+      'The files stay on my computer, outside the projects themselves. An AI sees the brief for its project, or a short overview if it has none yet. The script hides anything that looks like a password or key before saving it.',
+    ],
+    systemModes: [
+      {
+        name: 'Before the AI reads my message',
+        items: [
+          'The script works out which project the session belongs to',
+          'It adds the status, the lessons and what other sessions did recently',
+          'If the session has no project yet, it gets my personal notes and a short overview of every project',
+        ],
+      },
+      {
+        name: 'After the AI finishes',
+        items: [
+          'The script reads which files the session worked with and counts how often each project came up',
+          'The project with the most gets the entry: what I asked, and the result. Work outside every project goes to the personal brain',
+          'Records of single sessions expire after 30 idle days. The daily log is kept',
+        ],
+      },
+      {
+        name: 'When I correct it',
+        items: [
+          'The correction becomes one line in that project’s lessons',
+          'A correction that holds everywhere becomes a rule both tools load',
+          'If a rough session shows a rule is missing, the AI proposes the change and I approve it',
+        ],
+      },
+    ],
+    results: [
+      'A new session can say what is in progress, blocked and next, without opening a file',
+      'Work passes between tools: Codex updated a project’s status, and a new Claude session could say what had changed',
+      'Both tools pass the same live test, which covers memory, writing style and refusing a risky delete',
+      'All of the memory so far fits in under half a megabyte of text',
+    ],
+    outcome:
+      'This website was rebuilt with it. When I corrected a design choice, the reason went into the brain, where the next session will find it.',
+    iteration: [
+      'The first version filed work by the folder a session was in. Sessions move around, so entries landed in the wrong project. Filing by touched files fixed it',
+      'Lessons used to sit in one tool’s private memory, where the other could not see them. I turned that off and moved them into the brain',
+      'A rebuild dropped one of the old checks and nobody noticed. New versions are now compared with the one they replace',
+    ],
+    learnings: [
+      'Short notes work better than complete ones. Status stays under 30 lines, and finished items are deleted',
+      'Asking an AI to remember something is unreliable. A script that runs every time does not forget',
+      'Plain text is enough. I can read and fix everything the AI knows about a project',
+    ],
+    nextSteps: ['Use it for longer and measure how often a session still needs something explained'],
+    inlineDiagrams: [
+      { after: 'solution', id: 'map' },
+      { after: 'personal', id: 'today' },
+      { after: 'personal', id: 'fit' },
+      { after: 'whatIBuilt', id: 'inside' },
+      { after: 'whatIBuilt', id: 'handoff' },
+      { after: 'systemModes', id: 'filing' },
+      { after: 'iteration', id: 'lesson' },
+    ],
+  },
+  {
     slug: 'irix',
     title: 'IRIX | Smart Glasses and Gym Tracking Prototypes',
     year: '2026',
@@ -147,14 +243,14 @@ export const projects: Project[] = [
     heroImagePosition: 'left',
     heroImageScale: 1.4,
     inlineImages: [
-      { after: 'solution', src: '/images/projects/irix-hud-ring.png', alt: 'Smart glasses, the form factor the first coaching prototype was built for' },
+      { after: 'solution', src: '/images/irix/plate-reading.jpg', alt: 'The vision model at work: each weight plate it recognizes is colored in' },
       { after: 'systemModes', src: '/images/irix/plate-loading.jpg', alt: 'First-person camera frame from a demo session: loading plates onto the bar, the view the vision model reads the load from' },
-      { after: 'systemModes', src: '/images/irix/rep-signal.jpg', alt: 'Raw accelerometer and gyroscope traces from the glasses motion sensor during a set, with the repeating pattern of each rep visible' },
+      { after: 'systemModes', src: '/images/irix/rep-signal-clean.jpg', alt: 'Raw accelerometer and gyroscope traces from the glasses motion sensor during a set, with the repeating pattern of each rep visible' },
       { after: 'systemModes', src: '/images/irix/tracking-dataflow.svg', alt: 'Data flow of the camera and wristband tracking system: wristband, gateways, edge server, identity fusion, camera pipeline, rep and exercise models, app and dashboard' },
-      { after: 'results', src: '/images/irix/demo-hud.jpg', alt: 'Frame from an IRIX demo video: first-person view at a squat rack with the display overlay showing exercise, load, rep count, and set' },
+      { after: 'results', src: '/images/irix/demo-squat.jpg', alt: 'Frame from an IRIX demo video: first-person view at a squat rack with the display overlay showing exercise, load, rep count, and set' },
     ],
     inlineVideos: [{ after: 'problem', youtubeId: 'YdCnRnITyKg' }],
-    role: 'Co-Founder',
+    role: 'Product design, sensing, and signal processing',
     context: 'Feb 2026 – Jul 2026 · San Francisco, CA',
     tags: [
       'Wearable Systems',
@@ -177,7 +273,6 @@ export const projects: Project[] = [
       'On-device rep counting from the glasses motion sensor, validated on squats, deadlifts, and pull-ups',
       'Multi-camera and wristband tracking system that fuses video and motion data with an Extended Kalman Filter and matches a wristband to a person without facial recognition',
       'Product and technical roadmap for the app-based coach built on Apple Watch, WHOOP, Garmin, and Oura data',
-      'The pricing model and unit economics behind the gym pitch',
     ],
     decisions: [
       'Camera for setup, motion sensor for reps, never both at once. A vision model call on every frame is slow and expensive, and rep timing does not need it. The app enforces this as a hard rule, which also keeps the system simple enough to run reliably in a live demo.',
@@ -221,7 +316,6 @@ export const projects: Project[] = [
       'Working smart-glasses prototype: the vision model reads plate loads and verifies setup, and on-device signal processing counts reps in real time',
       'Rep counting validated on squats, deadlifts, and pull-ups',
       'Multi-camera and wristband tracker that follows lifts through occlusion and identifies users without facial recognition',
-      'Pilot and partnership discussions with 24 Hour Fitness and 5+ boutique operators',
     ],
     iteration: [
       'The pivot to an app-based coach was a deliberate decision about three things: deployment cost, adoption friction, and scalability',
@@ -238,7 +332,7 @@ export const projects: Project[] = [
       'The best sensing system is not the best product if every customer has to install it. Deployment cost belongs in the design requirements from day one',
     ],
     status:
-      'Pre-launch. The app-based coach is in testing. Pilot and partnership discussions are ongoing with 24 Hour Fitness and 5+ boutique operators.',
+      'The prototypes are finished. The app-based coach that followed is in TestFlight beta.',
     nextSteps: [
       'Prove the core loop in a controlled demo lane before any full-facility tracking: one rack, one bench, a few cameras, a handful of wristbands',
       'Measure identity accuracy, rep accuracy, latency, and member friction in that lane',
@@ -301,7 +395,6 @@ export const projects: Project[] = [
     ],
     inlineImages: [
       { after: 'solution', src: '/images/bci-finger-decoding/pipeline-flowchart.jpg', alt: 'Flow chart of the final pipeline: preprocessing, 50 ms band-power features, normalization, 1.5 s of context, CNN and CNN-BiGRU training, model selection, ensemble, and post-processing' },
-      { after: 'results', src: '/images/bci-finger-decoding/predicted-vs-actual.jpg', alt: 'Predicted versus actual finger flexion for all five fingers on a validation segment for Subject 1. Timing of thumb and index movements is captured well, and the ring and little fingers are noisier' },
       { after: 'results', src: '/images/bci-finger-decoding/ensemble-vs-single.jpg', alt: 'Bar chart for Subject 1: single models score 0.464 to 0.530 mean correlation and the ensemble scores 0.568, above the 0.50 goal' },
     ],
     tags: ['Signal Processing', 'Deep Learning', 'Neural Interfaces', 'ECoG', 'Python', 'TensorFlow'],
@@ -311,11 +404,11 @@ export const projects: Project[] = [
     title: 'Robot Arm Kinematics and Simulation Testing | Franka Panda',
     nameFirst: true,
     year: '2026',
-    heroImage: '/images/robot-sim-test-harness/hero.jpg',
+    heroImage: '/images/robot-sim-test-harness/arm-sim.jpg',
     oneLiner:
       'Kinematics for a 7-joint Franka Panda arm, tracking a figure-eight on the real robot to about 1 cm, followed by an automated test harness that checks a two-arm robot simulation before other teams build on it.',
     role: 'Kinematics labs (pairs) and Simulation Quality Control (team of four)',
-    context: 'Jan 2026 – May 2026 · Penn MEAM 5200, Introduction to Robotics',
+    context: 'Jan 2026 – May 2026 · UPenn MEAM 5200, Introduction to Robotics',
     tags: ['Robotics', 'Kinematics', 'Franka Panda', 'ROS', 'Gazebo', 'Test Automation', 'Python'],
     problem:
       'The course had two halves. The first was making a 7-joint arm go where you tell it: computing where the hand is from the joint angles, and the much harder reverse, finding joint angles that put the hand at a target pose, on a real Franka Panda. The second was the final project, one shared system: a robot cell with two Franka arms, a turntable between them, six dispensers with spring-return levers, and a cup, built in simulation by one team while other teams wrote the scheduling and robot control on top of it. If the simulator misbehaves, every team downstream debugs the wrong thing. Our team was responsible for proving the simulator behaves the way it claims to, under normal use, at the edges, and when things go wrong. The hard part is that a physics simulator is not perfectly repeatable, so a test that is too strict fails for no reason and a test that is too loose catches nothing.',
@@ -497,9 +590,8 @@ export const projects: Project[] = [
       'Improve robustness to glare with better prompting, glare masking, and skeleton cleanup',
     ],
     inlineImages: [
-      { after: 'solution', src: '/images/projects/steerable-needle/pipeline.png', alt: 'The pipeline: recorded video, segmentation, skeletonization, endpoint detection, 3D matching, and filtering' },
       { after: 'systemModes', src: '/images/projects/steerable-needle/skeleton-glare.jpg', alt: 'Skeletonization results, with the glare artifact in the side view that bends the skeleton' },
-      { after: 'results', src: '/images/projects/steerable-needle/validation.png', alt: 'Measured bending curve against the deformation model\'s prediction, about 7% error' },
+      { after: 'results', src: '/images/projects/steerable-needle/validation-clean.jpg', alt: 'Measured bending curve against the deformation model\'s prediction, about 7% error' },
     ],
     inlineLocalVideos: [{ after: 'insight', src: '/files/steerable-needle-split-screen.mp4' }],
   },
@@ -548,7 +640,7 @@ export const projects: Project[] = [
     oneLiner:
       'A cutting board with measured containers built in underneath, so ingredients go straight from the knife into a portioned box. Prototyped and tested with real users.',
     role: 'Product Design Engineer',
-    context: 'Aug 2025 – Dec 2025 · Penn human-centered product design course',
+    context: 'Aug 2025 – Dec 2025 · UPenn human-centered product design course',
     problem:
       'Meal prep makes a mess in predictable ways. Loose ingredients pile up around the board, everything gets moved twice (board to bowl, bowl to plate), and portions are guessed. A normal cutting board is designed for cutting only, not for the whole prep workflow around it.',
     insight:
@@ -663,7 +755,7 @@ export const projects: Project[] = [
       { after: 'decisions', src: '/images/mri-headphones/tubing-sizes.jpg', alt: 'Tubing candidates of different diameters and materials held side by side' },
       { after: 'decisions', src: '/images/mri-headphones/connector-disc.png', alt: 'CAD of the connector disc that joins the two tubes to the transducer housing' },
       { after: 'results', src: '/images/mri-headphones/test-rig.jpg', alt: 'Test rig: mannequin head wearing the headphone prototype inside the anechoic box, with a microphone in each ear' },
-      { after: 'results', src: '/images/mri-headphones/frequency-sweep.jpg', alt: 'Frequency sweep recorded at both ears of the mannequin head, showing similar output on left and right channels' },
+      { after: 'results', src: '/images/mri-headphones/frequency-sweep-clean.jpg', alt: 'Frequency sweep recorded at both ears of the mannequin head, showing similar output on left and right channels' },
       { after: 'iteration', src: '/images/mri-headphones/dome-prototypes.jpg', alt: 'Printed transducer dome prototypes in different materials and geometries laid out on a table' },
       { after: 'iteration', src: '/images/mri-headphones/transducer-printed.jpg', alt: 'A printed transducer housing with tubing attached, on the test chamber' },
       { after: 'iteration', src: '/images/mri-headphones/headband-iterations.jpg', alt: 'Four headband iterations, from early prints to the final rigid plastic band' },
@@ -752,7 +844,7 @@ export const projects: Project[] = [
       'Integrate driving and sentry modes so the turret scans while the car moves, with a second camera and a coordinator node',
     ],
     inlineImages: [
-      { after: 'solution', src: '/images/autonomous-turret/demo-turret.jpg', alt: 'The finished robot in a hallway: pan-tilt turret mounted on the car, with the operator laptop behind it' },
+      { after: 'solution', src: '/images/autonomous-turret/demo-turret-close.jpg', alt: 'The finished robot in a hallway: pan-tilt turret mounted on the car, with the operator laptop behind it' },
       { after: 'whatIBuilt', src: '/images/autonomous-turret/servo-baseplate-mount-cad.jpg', alt: 'CAD of the servo baseplate mount: two side plates on a rotating base that carry the pitch axis' },
       { after: 'whatIBuilt', src: '/images/autonomous-turret/launcher-enclosure-cad.jpg', alt: 'CAD of the launcher enclosure that holds the launcher on the pitch axis' },
       { after: 'whatIBuilt', src: '/images/autonomous-turret/trigger-actuator-cad.jpg', alt: 'CAD of the printed connector the trigger servo uses to pull the trigger' },
@@ -899,9 +991,9 @@ export const projects: Project[] = [
       { after: 'problem', src: '/images/apollo-x-etower/lever-before-pulley.jpg', alt: 'Before: the original lever with its pulley and the cable routed around it' },
       { after: 'insight', src: '/images/apollo-x-etower/lever-off-the-shelf.jpg', alt: 'The lever the redesign started from, held in hand, with the rod that moves vertically when the handle turns' },
       { after: 'solution', src: '/images/apollo-x-etower/actuation-mechanism.jpg', alt: 'After: the redesigned lever mechanism with the actuation cable attached to the rod by a set screw' },
-      { after: 'solution', src: '/images/apollo-x-etower/dimensions.png', alt: 'Apollo X eTower stowed and deployed dimensions, carrying case' },
+      { after: 'solution', src: '/images/apollo-x-etower/dimensions-clean.jpg', alt: 'Apollo X eTower stowed and deployed dimensions, carrying case' },
       { after: 'whatIBuilt', src: '/images/apollo-x-etower/lever-installed.jpg', alt: 'The new lever installed on the tower body with the gas struts and cables below it' },
-      { after: 'whatIBuilt', src: '/images/apollo-x-etower/specifications.jpg', alt: 'Eversun eTower specifications: output, mast, energy, power, connectivity, case' },
+      { after: 'whatIBuilt', src: '/images/apollo-x-etower/specifications-clean.jpg', alt: 'Eversun eTower specifications: output, mast, energy, power, connectivity, case' },
       { after: 'decisions', src: '/images/apollo-x-etower/brainstorm-sketches.jpg', alt: 'Sticky-note sketches from the lever redesign brainstorm' },
       { after: 'results', src: '/images/apollo-x-etower/leg-struts.jpg', alt: 'A leg deployed on its gas struts during testing in the warehouse' },
     ],

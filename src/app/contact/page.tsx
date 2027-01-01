@@ -8,7 +8,7 @@ const links = [
 
 export default function ContactPage() {
   return (
-    <div className="max-w-5xl mx-auto px-5 sm:px-8 pt-32 pb-24 md:pt-40 md:pb-32 min-h-[80dvh]">
+    <div className="max-w-6xl mx-auto px-5 sm:px-8 pt-32 pb-24 md:pt-40 md:pb-32 min-h-[80dvh]">
       <Reveal>
         <h1 className="font-serif text-ink text-[clamp(2.75rem,6vw,4.25rem)] leading-[1.02] tracking-[-0.02em]">
           Stay Close

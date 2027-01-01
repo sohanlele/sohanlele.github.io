@@ -1,0 +1,347 @@
+.dg {
+  --ink: #1c1a17;
+  --muted: #6f6a62;
+  --green: #1f5c3a;
+  padding: clamp(20px, 3vw, 36px);
+  border-radius: 12px;
+  background: #e9e4da;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.dg strong {
+  display: block;
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-size: 23px;
+  font-weight: 400;
+  line-height: 1.15;
+}
+.dg figcaption {
+  margin-top: 22px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* Steps in a row, joined by a line with an arrowhead. */
+.dg-flow {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 40px;
+}
+.dg-step {
+  position: relative;
+  padding: 18px;
+  border-radius: 8px;
+  background: #f8f4ea;
+  color: #3a3733;
+}
+.dg-step strong {
+  margin-bottom: 8px;
+  color: var(--ink);
+}
+.dg-who {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.dg-step[data-tone='brain'],
+.dg-filing > p[data-tone='brain'] {
+  background: var(--green);
+  color: #dfe9e0;
+}
+.dg-step[data-tone='brain'] strong,
+.dg-filing > p[data-tone='brain'] strong {
+  color: #fff;
+}
+.dg-step[data-tone='brain'] .dg-who {
+  color: #bdd2c3;
+}
+.dg-step[data-tone='key'] {
+  background: #ecd6a0;
+}
+.dg-step + .dg-step::before,
+.dg-step + .dg-step::after {
+  content: '';
+  position: absolute;
+  top: 34px;
+}
+.dg-step + .dg-step::before {
+  left: -34px;
+  width: 27px;
+  height: 1.5px;
+  background: var(--ink);
+}
+.dg-step + .dg-step::after {
+  left: -14px;
+  width: 7px;
+  height: 7px;
+  border: solid var(--ink);
+  border-width: 1.5px 1.5px 0 0;
+  transform: translateY(-3px) rotate(45deg);
+}
+
+.dg-sheets {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+.dg-sheets li {
+  display: flex;
+  flex-direction: column;
+  min-height: 236px;
+  padding: 20px 18px;
+  border-radius: 4px;
+  background: #f8f4ea;
+  box-shadow: 0 8px 18px -10px rgb(20 14 8 / 0.4);
+}
+.dg-sheets strong {
+  margin-bottom: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgb(28 26 23 / 0.16);
+  color: var(--ink);
+}
+.dg-sheets em {
+  margin-top: auto;
+  padding-top: 16px;
+  font-style: normal;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.dg-filing {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 5fr) minmax(0, 3fr);
+  align-items: center;
+  gap: 32px;
+}
+.dg-filing > p {
+  padding: 18px;
+  border-radius: 8px;
+  background: #f8f4ea;
+}
+.dg-filing > p strong {
+  margin-bottom: 6px;
+}
+.dg-filing li {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr) 24px;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 0;
+}
+.dg-filing li span:last-child {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.dg-filing i {
+  height: 14px;
+  min-width: 6px;
+  border-radius: 3px;
+  background: #b9b2a4;
+}
+.dg-filing li[data-won='true'] {
+  font-weight: 500;
+  color: var(--ink);
+}
+.dg-filing li[data-won='true'] i {
+  background: var(--green);
+}
+
+@media (max-width: 980px) {
+  .dg-flow,
+  .dg-filing {
+    grid-template-columns: 1fr;
+  }
+  .dg-flow {
+    gap: 32px;
+  }
+  .dg-sheets {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  }
+  .dg-sheets li {
+    min-height: 0;
+  }
+  .dg-step + .dg-step::before {
+    top: -26px;
+    left: 26px;
+    width: 1.5px;
+    height: 19px;
+  }
+  .dg-step + .dg-step::after {
+    top: -14px;
+    left: 23px;
+    transform: rotate(135deg);
+  }
+  .dg-filing {
+    gap: 18px;
+  }
+}
+
+/* The whole harness: me, the personal brain, the project brains, and what they all stand on. */
+.dg-map {
+  --wire: 1.5px solid var(--ink);
+  display: grid;
+  justify-items: center;
+}
+.dg-map strong + span {
+  display: block;
+  margin-top: 4px;
+}
+.dg-me {
+  text-align: center;
+}
+.dg-me::after,
+.dg-hub::after {
+  content: '';
+  display: block;
+  width: 0;
+  height: 26px;
+  margin: 10px auto 0;
+  border-left: var(--wire);
+}
+.dg-hub {
+  position: relative;
+  width: min(100%, 440px);
+  margin-bottom: 36px;
+  padding: 20px 24px;
+  border-radius: 8px;
+  background: var(--green);
+  color: #dfe9e0;
+  text-align: center;
+}
+.dg-hub strong {
+  font-size: 28px;
+  color: #fff;
+}
+.dg-hub::after {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  height: 18px;
+  margin: 0;
+}
+.dg-brains {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  width: 100%;
+}
+.dg-brains li {
+  position: relative;
+  padding: 18px;
+  border-radius: 8px;
+  background: #f8f4ea;
+  text-align: center;
+}
+/* A rail across the three brains, with a drop to each one. */
+.dg-brains li::before {
+  content: '';
+  position: absolute;
+  top: -18px;
+  left: 50%;
+  height: 18px;
+  border-left: var(--wire);
+}
+.dg-brains li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: -18px;
+  left: 50%;
+  width: calc(100% + 20px);
+  border-top: var(--wire);
+}
+.dg-base {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  width: 100%;
+  margin-top: 28px;
+  padding: 18px 0;
+  border-radius: 8px;
+  background: #34312d;
+  color: #cfc8ba;
+  text-align: center;
+}
+.dg-base strong {
+  color: #f8f4ea;
+}
+.dg-base li + li {
+  border-left: 1px solid rgb(248 244 234 / 0.18);
+}
+
+.dg-today {
+  display: grid;
+  gap: 20px;
+}
+.dg-today > p {
+  justify-self: end;
+  padding: 12px 18px;
+  border-radius: 16px 16px 4px 16px;
+  background: #34312d;
+  color: #f8f4ea;
+  font-size: 16px;
+}
+.dg-today ul {
+  max-width: 640px;
+  padding: 6px 22px;
+  border-radius: 16px 16px 16px 4px;
+  background: #f8f4ea;
+}
+.dg-today li {
+  display: grid;
+  grid-template-columns: 130px minmax(0, 1fr);
+  align-items: baseline;
+  gap: 16px;
+  padding: 14px 0;
+}
+.dg-today li + li {
+  border-top: 1px solid rgb(28 26 23 / 0.12);
+}
+.dg-today strong {
+  font-size: 20px;
+}
+
+.dg-fit > div {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: baseline;
+  gap: 32px;
+  padding: 18px 0;
+}
+.dg-fit > div + div {
+  border-top: 1px solid rgb(28 26 23 / 0.14);
+}
+.dg-fit > div:first-child {
+  padding-top: 0;
+}
+.dg-fit dt {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-size: 24px;
+  line-height: 1.2;
+  color: var(--ink);
+}
+.dg-fit dd {
+  font-size: 16px;
+}
+
+@media (max-width: 760px) {
+  .dg-brains {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .dg-brains li::before,
+  .dg-brains li::after {
+    display: none;
+  }
+  .dg-base {
+    grid-template-columns: 1fr 1fr;
+    gap: 16px 0;
+  }
+  .dg-base li:nth-child(3) {
+    border-left: 0;
+  }
+  .dg-today li,
+  .dg-fit > div {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+}

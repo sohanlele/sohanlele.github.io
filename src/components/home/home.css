@@ -166,6 +166,11 @@
   font-size: 13px;
   color: var(--muted);
 }
+.workshop[data-zoomed='true'] .workshop-bar {
+  padding: 4px 12px;
+  border-radius: 6px;
+  background: #f3efe7;
+}
 .workshop-bar span {
   pointer-events: none;
 }
@@ -173,6 +178,64 @@
   padding: 8px 0;
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+.workshop-zoom {
+  position: absolute;
+  top: 16px;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: #f8f4ea;
+}
+.workshop-zoom button {
+  width: 36px;
+  height: 36px;
+  font-size: 20px;
+  line-height: 1;
+  color: var(--ink);
+  touch-action: manipulation;
+}
+.workshop-zoom button + button {
+  border-top: 1px solid var(--line);
+}
+.workshop-zoom button:disabled {
+  color: var(--muted);
+  opacity: 0.45;
+}
+.workshop-nitro {
+  padding: 5px 12px;
+  border-radius: 4px;
+  background: #b4532a;
+  color: #fff;
+  font-weight: 500;
+  touch-action: manipulation;
+  transition: background 150ms, transform 120ms;
+}
+.workshop-nitro:hover {
+  background: #9a4422;
+}
+.workshop-nitro:active {
+  transform: scale(0.96);
+}
+.for-touch {
+  display: none;
+}
+@media (hover: none) {
+  .for-mouse {
+    display: none;
+  }
+  .for-touch {
+    display: inline;
+  }
+  .workshop-nitro {
+    padding: 9px 14px;
+  }
+  .workshop-zoom button {
+    width: 42px;
+    height: 42px;
+  }
 }
 .workshop-pause:hover {
   color: var(--ink);
@@ -250,6 +313,10 @@
   .workshop-bar {
     right: 20px;
     bottom: -14px;
+  }
+  .workshop-zoom {
+    top: 12px;
+    right: 20px;
   }
   .card-grid {
     grid-template-columns: 1fr;

@@ -6,8 +6,10 @@ export type Workshop = {
   scene: THREE.Scene
   /** Groups a visitor can point at, keyed by project slug. */
   things: Map<string, THREE.Group>
-  /** Move everything to time t, in seconds. */
-  update: (t: number) => void
+  /** The Now board. Touching it zooms in to read it. */
+  board: THREE.Group
+  /** Move everything to time t, in seconds. The car has its own clock, `drive`; `boost` is its nitro, 0 to 1. */
+  update: (t: number, drive: number, boost: number) => void
   dispose: () => void
 }
 
@@ -28,6 +30,9 @@ const color = {
   red: '#a24a3c',
   solar: '#2f3c52',
 }
+
+/** What the board answers to when it is touched, next to the project slugs. */
+export const BOARD = 'board'
 
 type Vec = [number, number, number]
 
@@ -434,15 +439,46 @@ export function buildWorkshop(): Workshop {
       return hub
     })
   )
-  updates.push((t) => {
-    const u = (0.12 + t / 15) % 1
+  // Nitro: two flames at the back, and smoke that stays where the car left it
+  const fire = ['#ff8a3c', '#ffe28a'].map((c, i) => {
+    const flame = group(car, [-0.42, 0.22, 0])
+    const cone = add(flame, new THREE.ConeGeometry(0.15 - i * 0.06, 0.8 - i * 0.3, 18), new THREE.MeshBasicMaterial({ color: c, toneMapped: false }), [-0.4 + i * 0.15, i * 0.02, 0], [0, 0, Math.PI / 2])
+    cone.castShadow = cone.receiveShadow = false
+    return flame
+  })
+  const PUFFS = 16
+  const GAP = 0.016
+  const smoke = new THREE.InstancedMesh(
+    new THREE.SphereGeometry(0.2, 14, 10),
+    new THREE.MeshBasicMaterial({ color: '#f3efe7', transparent: true, opacity: 0.55, depthWrite: false }),
+    PUFFS
+  )
+  smoke.frustumCulled = false
+  smoke.raycast = () => {}
+  scene.add(smoke)
+  const puffAt = new THREE.Matrix4()
+  const driveCar = (t: number, boost: number) => {
+    const along = 0.12 + t / 15
+    const u = along % 1
     const p = lane.getPointAt(u)
     const d = lane.getTangentAt(u)
     car.position.x = p.x
     car.position.z = p.z
-    car.rotation.y = Math.atan2(-d.z, d.x)
+    // At full speed the tail hangs out and the nose lifts
+    car.rotation.set(0, Math.atan2(-d.z, d.x) - boost * 0.3, boost * 0.09)
     wheels.forEach((w) => (w.rotation.z = -t * 7))
-  })
+    fire.forEach((f, i) => f.scale.set(Math.max(0.001, boost * (0.85 + 0.3 * Math.sin(t * 9 + i * 2))), boost || 0.001, boost || 0.001))
+    smoke.visible = boost > 0.02
+    const newest = Math.floor(along / GAP)
+    for (let i = 0; i < PUFFS; i++) {
+      const spot = (newest - i) * GAP
+      const age = (along - spot) / (PUFFS * GAP)
+      const size = boost * Math.min(1, age * 6) * (1 - age) * (0.8 + age)
+      const at = lane.getPointAt(((spot - 0.025) % 1 + 1) % 1)
+      smoke.setMatrixAt(i, puffAt.makeScale(size, size, size).setPosition(at.x, 0.16 + age * 0.35, at.z))
+    }
+    smoke.instanceMatrix.needsUpdate = true
+  }
 
   // Robot arm, tracing its figure-eight
   const robot = thing('robot-sim-test-harness', [centre.x - 0.1, 0, centre.z - 0.1], -Math.PI / 4)
@@ -505,11 +541,16 @@ export function buildWorkshop(): Workshop {
   }
 
   things.forEach((g, slug) => g.traverse((o) => (o.userData.slug = slug)))
+  board.traverse((o) => (o.userData.slug = BOARD))
 
   return {
     scene,
     things,
-    update: (t) => updates.forEach((u) => u(t)),
+    board,
+    update: (t, drive, boost) => {
+      updates.forEach((u) => u(t))
+      driveCar(drive, boost)
+    },
     dispose: () =>
       scene.traverse((o) => {
         if (!(o instanceof THREE.Mesh)) return

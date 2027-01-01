@@ -211,7 +211,7 @@ export const projects: Project[] = [
       'All of the memory so far fits in under half a megabyte of text',
     ],
     outcome:
-      'This website was rebuilt with it. When I corrected a design choice, the reason went into the brain, where the next session will find it.',
+      'I use it for IRIX, side projects and personal tasks. When I correct something, the reason goes into that project’s brain, where the next session will find it.',
     iteration: [
       'The first version filed work by the folder a session was in. Sessions move around, so entries landed in the wrong project. Filing by touched files fixed it',
       'Lessons used to sit in one tool’s private memory, where the other could not see them. I turned that off and moved them into the brain',

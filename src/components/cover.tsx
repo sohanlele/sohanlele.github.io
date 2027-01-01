@@ -45,13 +45,13 @@ const covers: Record<string, { ground: string; alt: string; layers: Layer[] }> =
   },
   'ai-setup': {
     ground: ground.ink,
-    alt: 'A page from this website’s brain, written by Claude and read by Codex',
+    alt: 'A page from the IRIX brain, written by Claude and read by Codex',
     layers: [
       { src: '/images/covers/brain-page.svg', x: 23, y: 11, w: 54, as: 'sheet' },
-      { src: 'This website', x: 28, y: 16.5, w: 44, as: 'note', color: '#34312d', size: 3.7 },
-      { src: 'Now: rebuilding the project pages', x: 28, y: 32, w: 46, as: 'note', color: '#34312d', size: 2.7 },
-      { src: 'Next: publish when Sohan says so', x: 28, y: 42, w: 46, as: 'note', color: '#34312d', size: 2.7 },
-      { src: 'Lesson: look for the original photos before making new images', x: 28, y: 58.5, w: 43, as: 'note', color: '#34312d', size: 2.7 },
+      { src: 'IRIX', x: 28, y: 16.5, w: 44, as: 'note', color: '#34312d', size: 3.7 },
+      { src: 'Now: testing with beta users', x: 28, y: 32, w: 46, as: 'note', color: '#34312d', size: 2.7 },
+      { src: 'Next: a clearer way to edit the plan', x: 28, y: 42, w: 46, as: 'note', color: '#34312d', size: 2.7 },
+      { src: 'Lesson: close the issue in the same step the build ships', x: 28, y: 58.5, w: 43, as: 'note', color: '#34312d', size: 2.7 },
       { src: 'Claude writes', x: 1.5, y: 23, w: 23, as: 'tag', size: 3 },
       { src: 'Codex reads', x: 73.5, y: 72, w: 22, as: 'tag', size: 3 },
     ],

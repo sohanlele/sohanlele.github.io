@@ -19,7 +19,7 @@ const captions: Record<DiagramId, string> = {
   handoff: 'One task passed between two tools. Neither session talks to the other. Both use the brain.',
   inside: 'What is inside one project’s brain. They are all plain text files.',
   filing: 'How a finished session finds its project. The numbers here are an example.',
-  lesson: 'A real correction from building this website, and what happened to it.',
+  lesson: 'A real correction from the IRIX app, and what happened to it.',
 }
 
 const fit = [
@@ -68,11 +68,11 @@ export function Diagram({ id }: { id: DiagramId }) {
               <span>Its own status, lessons and log</span>
             </li>
             <li>
-              <strong>This website</strong>
-              <span>Its own status, lessons and log</span>
+              <strong>Side projects</strong>
+              <span>Each with its own status, lessons and log</span>
             </li>
             <li>
-              <strong>Every other project</strong>
+              <strong>Every new project</strong>
               <span>Set up the same way from day one</span>
             </li>
           </ul>
@@ -106,8 +106,8 @@ export function Diagram({ id }: { id: DiagramId }) {
               <span>Finish the graduation paperwork. It has a deadline, so do it first.</span>
             </li>
             <li>
-              <strong>This website</strong>
-              <span>The redesign is ready. It is waiting for your yes to publish.</span>
+              <strong>Side project</strong>
+              <span>A draft is ready. It is waiting for your yes.</span>
             </li>
             <li>
               <strong>IRIX</strong>
@@ -178,8 +178,8 @@ export function Diagram({ id }: { id: DiagramId }) {
           </p>
           <ul>
             {[
-              { name: 'This website', files: 14, won: true },
-              { name: 'IRIX', files: 2, won: false },
+              { name: 'IRIX', files: 14, won: true },
+              { name: 'Side project', files: 2, won: false },
               { name: 'Personal', files: 1, won: false },
             ].map((row) => (
               <li key={row.name} data-won={row.won}>
@@ -190,18 +190,18 @@ export function Diagram({ id }: { id: DiagramId }) {
             ))}
           </ul>
           <p data-tone="brain">
-            <strong>Filed under this website</strong>
-            <span>The next session here will see it</span>
+            <strong>Filed under IRIX</strong>
+            <span>The next IRIX session will see it</span>
           </p>
         </div>
       )}
 
       {id === 'lesson' && (
         <ol className="dg-flow">
-          <Step title="A mistake">The AI drew new pictures for four projects because the ones on the site looked weak.</Step>
-          <Step title="I correct it">“Projects should use real images that are cleaned up.”</Step>
+          <Step title="A mistake">A fix shipped in the app, but its issue stayed open, so the list no longer matched the build.</Step>
+          <Step title="The correction">Open an issue before shipping a change, and close it when the build goes out.</Step>
           <Step title="It becomes a lesson" tone="key">
-            Search for the original photos and videos first. They were on the computer all along.
+            One line in the project’s notes: what went wrong, and how to avoid it.
           </Step>
           <Step title="The next session knows" tone="brain">
             Claude or Codex, the lesson is in the brief before any work starts.
